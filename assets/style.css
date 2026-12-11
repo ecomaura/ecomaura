@@ -82,3 +82,10 @@ section{padding:40px 0}.grid{grid-template-columns:repeat(2,1fr);gap:12px}.cols{
 .pd,.cw,.two{grid-template-columns:1fr}.sum{position:static}.card h3{font-size:15px}.ci{grid-template-columns:64px 1fr}.ci>:last-child{grid-column:1/-1}}
 @media(max-width:420px){.top{font-size:11px}.hero .wrap{grid-template-columns:1fr}.hero .ph{display:none}.ft .g{grid-template-columns:1fr}.banner{padding:40px 16px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+
+.card{padding:0;overflow:hidden;gap:4px}
+.card>:not(.ph):not(.acts){margin:0 14px}.card>.ph{border-radius:0;aspect-ratio:4/5;width:100%}.card>.ph svg{width:30%;height:30%}
+.card>h3{margin-top:4px}.card>.pr{margin-bottom:6px}
+.acts{display:flex;gap:8px;margin:auto 14px 14px}.acts .btn{margin:0;padding:10px 12px;flex:1;justify-content:center;font-size:14px;min-width:0}
+.acts .wa.sm{flex:0 0 auto;gap:6px;padding:10px 12px}.acts .wa svg{width:18px;height:18px;fill:#fff;flex:none}
+@media(max-width:760px){.card>:not(.ph):not(.acts){margin:0 10px}.acts{margin:auto 10px 10px;gap:6px}.acts .btn{font-size:13px;padding:9px 8px}.acts .wa.sm span{display:none}.acts .wa.sm{padding:9px 11px}}
