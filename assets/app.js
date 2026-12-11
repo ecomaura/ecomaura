@@ -1,4 +1,4 @@
-(()=>{const V='1.1.0',WA='919999999999',CUR='₹';
+(()=>{const V='1.2.0',WA='919999999999',CUR='₹';
 const P=[
 {id:1,n:'Meridian Automatic',b:'Aurelia',c:'men',p:12499,o:15999,r:4.8,t:'New'},
 {id:2,n:'Rose Petite Quartz',b:'Lumen',c:'women',p:8999,o:0,r:4.7,t:''},
@@ -24,7 +24,7 @@ const WAI='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-
 const waLink=t=>`https://wa.me/${WA}?text=${encodeURIComponent(t)}`;
 const pg=document.body.dataset.page;
 if(pg=='home'){fill('#na',P.filter(p=>p.t=='New'||p.id<5).slice(0,4));fill('#bs',[...P].sort((a,b)=>b.r-a.r).slice(0,4))}
-if(pg=='shop'){let cat=new URLSearchParams(location.search).get('c')||'all';const draw=()=>{let l=P.filter(p=>cat=='all'||p.c==cat);const s=$('#so').value;if(s=='lo')l.sort((a,b)=>a.p-b.p);if(s=='hi')l.sort((a,b)=>b.p-a.p);fill('#pl',l);$('#pl').innerHTML||($('#pl').innerHTML='<p class="empty">No watches found.</p>');$$('.chip').forEach(c=>c.classList.toggle('on',c.dataset.c==cat));revealInit()};
+if(pg=='shop'){let cat=new URLSearchParams(location.search).get('c')||'all';const draw=()=>{const Q=new URLSearchParams(location.search);let l=P.filter(p=>(cat=='all'||p.c==cat)&&p.p>=+(Q.get('min')||0)&&p.p<=+(Q.get('max')||1e9));const s=$('#so').value;if(s=='lo')l.sort((a,b)=>a.p-b.p);if(s=='hi')l.sort((a,b)=>b.p-a.p);fill('#pl',l);$('#pl').innerHTML||($('#pl').innerHTML='<p class="empty">No watches found.</p>');$$('.chip').forEach(c=>c.classList.toggle('on',c.dataset.c==cat));revealInit()};
 $$('.chip').forEach(c=>c.onclick=()=>{cat=c.dataset.c;draw()});$('#so').onchange=draw;draw()}
 if(pg=='product'){const p=pf(new URLSearchParams(location.search).get('id'))||P[0];document.title=p.n+' | Timecraft';let q=1;
 $('#pd').innerHTML=`<div><div class="ph">${W}</div><div class="thumbs">${[1,2,3,4].map(()=>`<div class="ph">${W}</div>`).join('')}</div></div><div><small>${p.b} · ${CN[p.c]}</small><h1>${p.n}</h1><div class="st">★★★★★ <small>${p.r} (120 reviews)</small></div><div class="pr">${money(p.p)}${p.o?`<s>${money(p.o)}</s>`:''}</div><p>A refined timepiece with sapphire-coated glass, a durable strap and reliable movement. Placeholder description for demo.</p><table class="spec"><tr><td>Case</td><td>40 mm stainless steel</td></tr><tr><td>Water resistance</td><td>50 m</td></tr><tr><td>Warranty</td><td>1 year</td></tr></table><div class="row"><div class="qty"><button id="m" aria-label="Less">−</button><span id="q">1</span><button id="pl2" aria-label="More">+</button></div><button class="btn dk" id="ad">Add to cart</button></div><div class="row"><a class="btn wa" id="wb" target="_blank" rel="noopener">Order on WhatsApp</a></div></div>`;
